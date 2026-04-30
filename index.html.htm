@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IARPIA HOST | Páginas Web + Hosting</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #05070d; color: #fff; }
+    a { text-decoration: none; }
+    .container { width: min(1180px, 92%); margin: auto; }
+    .nav { padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.12); background: #05070d; position: sticky; top: 0; z-index: 10; }
+    .nav .container { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { font-weight: 900; font-size: 30px; letter-spacing: 1px; font-style: italic; }
+    .brand span { display: block; font-size: 12px; color: #ff1828; letter-spacing: 8px; font-style: normal; }
+    .wa-top { background: #ef1626; color: #fff; padding: 13px 22px; border-radius: 999px; font-weight: 800; }
+    .hero { background: radial-gradient(circle at 70% 20%, rgba(239,22,38,.35), transparent 30%), linear-gradient(135deg, #03050a, #071427 60%, #020306); padding: 70px 0 50px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+    .tag { color: #ff1828; font-weight: 900; letter-spacing: 4px; margin-bottom: 18px; }
+    h1 { font-size: clamp(42px, 7vw, 78px); line-height: .95; text-transform: uppercase; margin-bottom: 24px; }
+    h1 span { color: #ff1828; }
+    .hero p { font-size: 21px; color: #e5e7eb; max-width: 620px; margin-bottom: 30px; }
+    .benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0 36px; }
+    .benefit { font-size: 14px; color: #d1d5db; }
+    .benefit b { display: block; color: #fff; margin-bottom: 4px; }
+    .benefit:before { content: "✓"; color: #ff1828; border: 1px solid #ff1828; border-radius: 50%; padding: 1px 5px; margin-right: 7px; }
+    .buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; background: #ef1626; color: white; padding: 17px 25px; border-radius: 14px; font-weight: 900; text-transform: uppercase; }
+    .btn.secondary { background: transparent; border: 1px solid #fff; }
+    .logo-card img { width: 100%; max-width: 560px; display: block; margin: auto; filter: drop-shadow(0 24px 35px rgba(239,22,38,.25)); }
+    .section-light { background: #fff; color: #07090f; padding: 58px 0; }
+    .center { text-align: center; }
+    .red { color: #ef1626; font-weight: 900; }
+    h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; margin: 10px 0 30px; }
+    .services { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .service { background: #fff; border-radius: 14px; padding: 28px 18px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.10); border: 1px solid #eee; }
+    .service .icon { font-size: 38px; margin-bottom: 15px; }
+    .service h3 { font-size: 17px; margin-bottom: 12px; }
+    .service p { font-size: 14px; color: #333; }
+    .offer { background: linear-gradient(135deg, rgba(2,6,23,.96), rgba(2,6,23,.86)), url('favicon.png.png'); background-size: cover; background-position: center; padding: 70px 0; }
+    .offer-grid { display: grid; grid-template-columns: .9fr .8fr 1fr; gap: 34px; align-items: center; }
+    .price { font-size: 70px; color: #ff1828; font-weight: 900; margin: 10px 0 20px; }
+    .checks p { margin: 16px 0; font-weight: 700; }
+    .checks p:before { content: "✓"; color: #ff1828; border: 1px solid #ff1828; border-radius: 50%; padding: 1px 6px; margin-right: 9px; }
+    .mini-card { border: 1px solid rgba(255,255,255,.28); border-radius: 22px; padding: 28px; text-align: center; background: rgba(255,255,255,.04); }
+    .mini-card img { width: 160px; margin-bottom: 16px; }
+    .mini-card p { font-size: 22px; line-height: 1.35; }
+    form { background: #fff; color: #111; padding: 34px; border-radius: 14px; box-shadow: 0 20px 45px rgba(0,0,0,.30); }
+    form h2 { font-size: 30px; margin-bottom: 18px; }
+    input, textarea { width: 100%; padding: 14px; border: 1px solid #cfd5df; border-radius: 8px; margin-bottom: 11px; font-size: 15px; }
+    textarea { min-height: 95px; resize: vertical; }
+    button { width: 100%; border: 0; cursor: pointer; background: #ef1626; color: #fff; padding: 16px; border-radius: 9px; font-weight: 900; font-size: 16px; text-transform: uppercase; }
+    .safe { color: #333; font-size: 13px; margin-top: 13px; }
+    .stats { background: #05070d; padding: 30px 0; border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; text-align: center; }
+    .stat b { color: #ff1828; font-size: 34px; display: block; }
+    footer { padding: 28px 0; color: #cbd5e1; font-size: 14px; }
+    .float-wa { position: fixed; right: 24px; bottom: 22px; background: #22c55e; color: #fff; padding: 14px 20px; border-radius: 999px; font-weight: 900; z-index: 20; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    @media (max-width: 900px) {
+      .hero-grid, .offer-grid { grid-template-columns: 1fr; }
+      .benefits { grid-template-columns: repeat(2, 1fr); }
+      .services { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .logo-card { order: -1; }
+    }
+    @media (max-width: 520px) {
+      .services, .benefits, .stats-grid { grid-template-columns: 1fr; }
+      .wa-top { display: none; }
+      .price { font-size: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <div class="brand">IARPIA <span>HOST</span></div>
+      <a class="wa-top" href="https://wa.me/34688472461?text=Hola,%20quiero%20información%20sobre%20una%20web%20con%20hosting" target="_blank">WhatsApp</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="tag">IARPIA HOST</div>
+        <h1>Páginas web que traen <span>clientes</span></h1>
+        <p>Diseñamos tu web profesional + hosting rápido y seguro para que tu negocio destaque y consiga más clientes cada día.</p>
+        <div class="benefits">
+          <div class="benefit"><b>Web profesional</b>Diseño moderno y móvil</div>
+          <div class="benefit"><b>Hosting rápido</b>Seguro y estable</div>
+          <div class="benefit"><b>WhatsApp</b>Contacto directo</div>
+          <div class="benefit"><b>Soporte</b>Te ayudamos siempre</div>
+        </div>
+        <div class="buttons">
+          <a class="btn" href="https://wa.me/34688472461?text=Hola,%20quiero%20contratar%20una%20web%20con%20hosting" target="_blank">Escríbenos por WhatsApp</a>
+          <a class="btn secondary" href="#planes">Ver planes</a>
+        </div>
+      </div>
+      <div class="logo-card">
+        <img src="favicon.png.png" alt="Logo IARPIA HOST" />
+      </div>
+    </div>
+  </header>
+
+  <section class="section-light">
+    <div class="container center">
+      <div class="red">TODO LO QUE TU NEGOCIO NECESITA</div>
+      <h2>Un servicio completo, sin complicaciones</h2>
+      <div class="services">
+        <div class="service"><div class="icon">🖥️</div><h3>Página Web Profesional</h3><p>Diseño moderno, rápido y adaptado a móviles.</p></div>
+        <div class="service"><div class="icon">☁️</div><h3>Hosting de Alto Rendimiento</h3><p>Tu web online con velocidad y seguridad.</p></div>
+        <div class="service"><div class="icon">📲</div><h3>WhatsApp Integrado</h3><p>Clientes escribiéndote con un clic.</p></div>
+        <div class="service"><div class="icon">📍</div><h3>Google Maps y SEO Básico</h3><p>Te ayudamos a aparecer mejor en internet.</p></div>
+        <div class="service"><div class="icon">🛡️</div><h3>Mantenimiento</h3><p>Actualizaciones y soporte mensual.</p></div>
+        <div class="service"><div class="icon">🎧</div><h3>Soporte</h3><p>Atención rápida cuando lo necesites.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" id="planes">
+    <div class="container offer-grid">
+      <div>
+        <div class="red">PLAN IDEAL PARA TI</div>
+        <h2>Tu web profesional desde solo</h2>
+        <div class="price">79€/mes</div>
+        <div class="checks">
+          <p>Todo incluido</p>
+          <p>Sin permanencia</p>
+          <p>Cancela cuando quieras</p>
+          <p>Te ayudamos a crecer</p>
+        </div>
+      </div>
+      <div class="mini-card">
+        <img src="favicon.png.png" alt="IARPIA HOST" />
+        <p>Más que una web,<br>un sistema para conseguir <span class="red">más clientes.</span></p>
+      </div>
+      <form action="https://formsubmit.co/actiongol@gmail.com" method="POST">
+        <h2>Solicita información y te contactamos</h2>
+        <input type="hidden" name="_subject" value="Nueva solicitud desde IARPIA HOST" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="text" name="nombre" placeholder="Nombre completo" required />
+        <input type="tel" name="telefono" placeholder="Teléfono / WhatsApp" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="text" name="negocio" placeholder="¿Qué tipo de negocio tienes?" />
+        <textarea name="mensaje" placeholder="Cuéntanos qué necesitas..."></textarea>
+        <button type="submit">Enviar solicitud</button>
+        <p class="safe">🔒 Tu información está 100% segura con nosotros.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container stats-grid">
+      <div class="stat"><b>+150</b>Negocios ayudados</div>
+      <div class="stat"><b>+95%</b>Clientes satisfechos</div>
+      <div class="stat"><b>99.9%</b>Uptime garantizado</div>
+      <div class="stat"><b>24/7</b>Soporte real</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">IARPIA HOST © 2026 | Todos los derechos reservados</div>
+  </footer>
+
+  <a class="float-wa" href="https://wa.me/34688472461?text=Hola,%20quiero%20más%20información%20sobre%20IARPIA%20HOST" target="_blank">WhatsApp</a>
+</body>
+</html>
